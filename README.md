@@ -12,7 +12,7 @@ Provider plans and endpoint access differ. The app records endpoint/data limitat
 
 ## Schedule and run
 
-The workflow checks every 30 minutes (UTC), then uses timezone-aware local gates to run the fundamentals refresh two hours before each region's configured open and after-hours capture at the configured regional check time (US 20:00 New York, Europe 18:30 Brussels, Asia 16:00 Tokyo). It handles DST for those configured region timezones. It does not call financial APIs outside those windows during scheduled runs. GitHub scheduled actions may be delayed; reports show actual timestamps. Use **Actions → Global Stock Screener → Run workflow** to trigger a manual run.
+The workflow uses UTC cron entries for each regional market window (including both UTC offsets across DST), then verifies the configured local time before running: fundamentals refresh two hours before open and after-hours capture at US 20:00 New York, Europe 18:30 Brussels, and Asia 16:00 Tokyo. Scheduled runs do not call financial APIs outside those windows. GitHub scheduled actions may be delayed; reports show actual timestamps. Use **Actions → Global Stock Screener → Run workflow** to trigger a manual run.
 
 Local run (Python 3.11+):
 
@@ -43,3 +43,7 @@ The workflow commits generated reports and dashboard updates to the default bran
 ## Coverage and limitations
 
 Regional exchange/country lists are configured in `config/regions.json`; provider support and API plans constrain exhaustive coverage. This is not a claim that every listing worldwide is covered. Provider data may be revised, thin after-hours liquidity can distort moves, and GitHub cron is not guaranteed to execute at an exact minute. Every report states timestamps and missing/closed-market conditions. Research tool only; no buy/sell recommendations.
+
+## Publish the HTML dashboard
+
+In **Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**. The workflow publishes `docs/index.html` and the archived reports after scheduled/manual runs. If GitHub Pages is unavailable for this private repository on your plan, use the dashboard file directly from the repository.
