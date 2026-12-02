@@ -146,7 +146,7 @@ def dashboard():
         try:
             r=json.loads(p.read_text());region=r.get("region")
             history.append((p,r))
-            if region not in latest:latest[region]=(p,r)
+            if region not in latest or r.get("updated_at","")>latest[region][1].get("updated_at",""):latest[region]=(p,r)
         except Exception:continue
     sections=[]
     for region,label in [("us","United States"),("europe","Europe"),("asia","Asia")]:
