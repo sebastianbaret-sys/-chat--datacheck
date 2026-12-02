@@ -194,6 +194,7 @@ def run(region,mode):
         elif pct is not None and pct<=-5:report["losers"].append(item)
         else:item["ticker"]=item["ticker"]+"*";report["neutral"].append(item)
         report["list1"].append(item)
+    report["list1"].sort(key=lambda x:(x.get("pct") is None or abs(x.get("pct") or 0)<5,-(x.get("pct") or 0)))
     report["gainers"].sort(key=lambda x:x["pct"],reverse=True)
     report["losers"].sort(key=lambda x:x["pct"])
     report["limitations"].extend(LIMITS)
