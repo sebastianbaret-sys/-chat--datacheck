@@ -196,7 +196,8 @@ def auto_mode(region):
     opening=dt.datetime.combine(now.date(),dt.time.fromisoformat(spec["open"]),tz)
     closing=dt.datetime.combine(now.date(),dt.time.fromisoformat(spec["close"]),tz)
     if abs((now-(opening-dt.timedelta(hours=2))).total_seconds())<=16*60:return "premarket"
-    if abs((now-(closing+dt.timedelta(hours=1))).total_seconds())<=16*60:return "afterhours"
+    afterhours=dt.datetime.combine(now.date(),dt.time.fromisoformat(spec.get("afterhours_check","18:00")),tz)
+    if abs((now-afterhours).total_seconds())<=16*60:return "afterhours"
     return None
 
 def main():
