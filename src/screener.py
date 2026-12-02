@@ -152,7 +152,7 @@ def dashboard():
     for region,label in [("us","United States"),("europe","Europe"),("asia","Asia")]:
         if region in latest:
             p,r=latest[region];rel=p.with_suffix(".html").relative_to(ROOT).as_posix()
-            sections.append(f'<section><h2>{label}</h2><p>Updated: {html.escape(r.get("updated_at","N/A"))}</p><p>Qualifying: {r.get("qualified_count",0)} | Gainers ≥5%: {len(r.get("gainers",[]))} | Losers ≤-5%: {len(r.get("losers",[]))}</p><p><a href="../{html.escape(rel)}">Open latest regional report</a></p><p>{len(r.get("limitations",[]))} data limitation(s) recorded.</p></section>')
+            sections.append(f'<section><h2>{label}</h2><p>Updated: {html.escape(r.get("updated_at","N/A"))}</p><p>Qualifying: {r.get("qualified_count",0)} | Gainers ≥5%: {len(r.get("gainers",[]))} | Losers ≤-5%: {len(r.get("losers",[]))}</p><p><a href="{html.escape(rel)}">Open latest regional report</a></p><p>{len(r.get("limitations",[]))} data limitation(s) recorded.</p></section>')
         else:sections.append(f'<section><h2>{label}</h2><p>No report has been generated yet. Configure provider API keys and wait for the next local market window.</p></section>')
     links=[]
     for p,r in history[:180]:
