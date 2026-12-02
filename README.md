@@ -8,11 +8,11 @@ In **Settings → Secrets and variables → Actions**, add:
 - `FMP_API_KEY` — Financial Modeling Prep API key (company universe, quarterly financials and EPS consensus/earnings data).
 - `POLYGON_API_KEY` — Polygon/Massive Stocks API key with historical minute aggregates and extended-hours coverage.
 
-Provider plans and endpoint access differ. The app records endpoint/data limitations and does not fabricate missing estimates or prices. It excludes a company when any List 1 criterion cannot be be verified.
+Provider plans and endpoint access differ. The app records endpoint/data limitations and does not fabricate missing estimates or prices. It excludes a company when any List 1 criterion cannot be verified.
 
 ## Schedule and run
 
-The workflow runs every 30 minutes on weekdays (UTC) and applies timezone-aware market gates for regional local opens/closes. GitHub scheduled actions may be delayed; reports show actual timestamps. DST is handled in the Python timezone logic. Use **Actions → Global Stock Screener → Run workflow** to trigger a manual run.
+The workflow checks every 30 minutes (UTC), then uses timezone-aware local gates to run the fundamentals refresh two hours before each region's configured open and after-hours capture at the configured regional check time (US 20:00 New York, Europe 18:30 Brussels, Asia 16:00 Tokyo). It handles DST for those configured region timezones. It does not call financial APIs outside those windows during scheduled runs. GitHub scheduled actions may be delayed; reports show actual timestamps. Use **Actions → Global Stock Screener → Run workflow** to trigger a manual run.
 
 Local run (Python 3.11+):
 
