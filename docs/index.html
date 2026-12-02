@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Stock Screener</title>
+<style>
+:root{color-scheme:light;--ink:#17212b;--muted:#667085;--line:#e4e7ec;--panel:#fff;--bg:#f7f8fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:36px 20px}header{margin-bottom:28px}h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 10px}p{color:var(--muted);margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+h2{font-size:20px;margin:0 0 12px}.status{display:inline-block;padding:4px 9px;border-radius:20px;background:#eef2f6;color:#475467;font-size:12px}
+a{color:#2457a7}footer{margin-top:28px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body><main>
+<header><h1>Automated Global Stock Screener</h1>
+<p>Regional earnings-growth and after-hours research dashboard.</p>
+<p>Last update: awaiting the first scheduled run and provider credentials.</p></header>
+<div class="grid">
+<section><h2>United States</h2><span class="status">Waiting for data</span><p>Nasdaq and NYSE listings. Fundamentals refresh before the local session; extended-hours capture after 20:00 New York time.</p></section>
+<section><h2>Europe</h2><span class="status">Waiting for data</span><p>Configured European markets. Local reporting timestamps and market data availability are shown in each report.</p></section>
+<section><h2>Asia</h2><span class="status">Waiting for data</span><p>Configured Asian markets. Coverage depends on provider exchange support and API entitlements.</p></section>
+</div>
+<section style="margin-top:16px"><h2>Screen criteria</h2><p>Market cap at least USD 2 billion; latest quarterly revenue growth at least 10% YoY; latest reported EPS above consensus for that quarter.</p><p>After-hours lists require a verified same-day close and actual extended-hours minute aggregate. Missing prices and unavailable markets are reported, never estimated.</p></section>
+<footer>Data providers: Financial Modeling Prep and Polygon/Massive. Research tool only; no buy or sell recommendations. Configure provider keys in GitHub Actions Secrets to begin automatic reports.</footer>
+</main></body></html>
