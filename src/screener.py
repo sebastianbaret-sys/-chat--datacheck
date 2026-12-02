@@ -23,7 +23,7 @@ def get_json(url, params=None, timeout=25):
     except Exception as e:
         global FMP_BLOCKED
         status=getattr(getattr(e,"response",None),"status_code",None)
-        if status in (402,403): FMP_BLOCKED=True
+        if status in (402,403) and "financialmodelingprep.com" in url: FMP_BLOCKED=True
         LIMITS.append(f"API request failed ({url.split('?')[0]}): {type(e).__name__}"+(f" HTTP {status}" if status else "")+"; details redacted to protect API keys.")
         return None
 
@@ -117,12 +117,15 @@ def yahoo_fundamental_screen(region):
                         q={"date":str(curdate),"revenue":cur,"revenue_yoy_pct":(cur/prior-1)*100};break
             earnings=t.get_earnings_dates(limit=8)
             e=None
-            if earnings is not None and len(earnings):
+            target=date_val(q["date"]) if q else None
+            if earnings is not None and len(earnings) and target:
                 for _,row in earnings.iterrows():
                     actual=as_float(row.get("Reported EPS")); estimate=as_float(row.get("EPS Estimate"))
-                    if actual is not None and estimate is not None and actual>estimate:
-                        stamp=row.name
-                        e={"actual":actual,"consensus":estimate,"announcement_date":str(stamp.date() if hasattr(stamp,"date") else stamp)[:10]};break
+                    stamp=row.name
+                    stamp_date=date_val(stamp)
+                    # Match the earnings event to the fiscal quarter being screened.
+                    if stamp_date and abs((stamp_date-target).days)<=75 and actual is not None and estimate is not None and actual>estimate:
+                        e={"actual":actual,"consensus":estimate,"announcement_date":str(stamp_date)};break
             if cap is None or cap<2e9 or not q or q["revenue_yoy_pct"]<10 or not e:
                 excluded+=1;continue
             beat=(e["actual"]-e["consensus"])/abs(e["consensus"])*100 if e["consensus"] else None
