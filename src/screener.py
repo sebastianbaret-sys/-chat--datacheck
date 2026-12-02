@@ -156,7 +156,7 @@ def run(region,mode):
     if mode in ("all","premarket") and FMP:
         eligible,excluded=fundamental_screen(region,spec)
         safe_write(universe_path,{"updated_at":now.isoformat(),"companies":eligible,"excluded_unverified_or_failed":excluded})
-        state_path=ROOT/"data/state"/(region+".json");old={}
+        state_path=ROOT/"data/state"/(region+".json");changes_path=ROOT/"data/state"/(region+"-changes.jsonl");old={}
         if state_path.exists():
             try:old={x["id"]:x for x in json.loads(state_path.read_text()).get("companies",[])}
             except Exception:old={}
