@@ -140,12 +140,26 @@ def fmt(v,suffix=""):
 
 def dashboard():
     files=sorted((ROOT/"reports").glob("*/*.json"),reverse=True) if (ROOT/"reports").exists() else []
+    latest={}
+    history=[]
+    for p in files:
+        try:
+            r=json.loads(p.read_text());region=r.get("region")
+            history.append((p,r))
+            if region not in latest:latest[region]=(p,r)
+        except Exception:continue
+    sections=[]
+    for region,label in [("us","United States"),("europe","Europe"),("asia","Asia")]:
+        if region in latest:
+            p,r=latest[region];rel=p.with_suffix(".html").relative_to(ROOT).as_posix()
+            sections.append(f'<section><h2>{label}</h2><p>Updated: {html.escape(r.get("updated_at","N/A"))}</p><p>Qualifying: {r.get("qualified_count",0)} | Gainers ≥5%: {len(r.get("gainers",[]))} | Losers ≤-5%: {len(r.get("losers",[]))}</p><p><a href="../{html.escape(rel)}">Open latest regional report</a></p><p>{len(r.get("limitations",[]))} data limitation(s) recorded.</p></section>')
+        else:sections.append(f'<section><h2>{label}</h2><p>No report has been generated yet. Configure provider API keys and wait for the next local market window.</p></section>')
     links=[]
-    for p in files[:120]:
-        rel=p.relative_to(ROOT).as_posix()
-        links.append(f'<li><a href="../{html.escape(rel)}">{html.escape(rel)}</a></li>')
-    out=f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Global Stock Screener</title><style>body{{font:16px system-ui;max-width:1000px;margin:3rem auto;padding:0 1rem;color:#182230}}section{{padding:1rem;border:1px solid #ddd;border-radius:12px;margin:1rem 0}}a{{color:#2457a7}}</style><h1>Automated Global Stock Screener</h1><p>Latest report archive. Refresh runs via GitHub Actions. Reports clearly mark missing market data.</p><div id="regions"><section><h2>United States</h2><p>See latest US reports below.</p></section><section><h2>Europe</h2><p>See latest Europe reports below.</p></section><section><h2>Asia</h2><p>See latest Asia reports below.</p></section></div><h2>Historical reports</h2><ul>{''.join(links) or '<li>No reports generated yet.</li>'}</ul><p>Research tool only; no trading recommendations.</p></html>"""
-    p=ROOT/"docs/index.html";p.parent.mkdir(parents=True,exist_ok=True);p.write_text(out)
+    for p,r in history[:180]:
+        rel=p.relative_to(ROOT).as_posix();label=f'{r.get("updated_at","")} — {r.get("region_label",r.get("region",""))} / {r.get("mode","")}'
+        links.append(f'<li><a href="../{html.escape(rel)}">{html.escape(label)}</a></li>')
+    out=f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Global Stock Screener</title><style>body{{font:16px system-ui;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#182230}}section{{padding:1rem;border:1px solid #ddd;border-radius:12px;margin:1rem 0}}a{{color:#2457a7}}small{{color:#667}}</style><h1>Automated Global Stock Screener</h1><p>Regional research dashboard. Latest snapshots and historical reports are preserved in this repository. Timestamps are local to the market region.</p>{''.join(sections)}<h2>Historical reports</h2><ul>{''.join(links) or '<li>No reports generated yet.</li>'}</ul><p><small>Sources: Financial Modeling Prep and Polygon/Massive. Market data availability and limitations are recorded in each report. Research only; no trading recommendations.</small></p></html>"""
+    p=ROOT/"docs/index.html";p.parent.mkdir(parents=True,exist_ok=True);p.write_text(out,encoding="utf-8")
 
 def run(region,mode):
     spec=CFG[region];tz=ZoneInfo(spec["timezone"]);now=dt.datetime.now(tz);day=now.date().isoformat()
