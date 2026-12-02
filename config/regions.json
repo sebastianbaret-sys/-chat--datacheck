@@ -1,0 +1,62 @@
+{
+  "us": {
+    "label": "United States",
+    "timezone": "America/New_York",
+    "countries": [
+      "US"
+    ],
+    "exchanges": [
+      "NASDAQ",
+      "NYSE",
+      "NYSE American"
+    ],
+    "open": "09:30",
+    "close": "16:00"
+  },
+  "europe": {
+    "label": "Europe",
+    "timezone": "Europe/Brussels",
+    "countries": [
+      "GB",
+      "DE",
+      "FR",
+      "NL",
+      "BE",
+      "CH",
+      "SE",
+      "DK",
+      "NO",
+      "FI",
+      "IT",
+      "ES",
+      "PT",
+      "IE",
+      "AT"
+    ],
+    "exchanges": [],
+    "open": "09:00",
+    "close": "17:30"
+  },
+  "asia": {
+    "label": "Asia",
+    "timezone": "Asia/Tokyo",
+    "countries": [
+      "JP",
+      "CN",
+      "HK",
+      "IN",
+      "KR",
+      "TW",
+      "SG",
+      "AU",
+      "NZ",
+      "TH",
+      "MY",
+      "ID",
+      "PH"
+    ],
+    "exchanges": [],
+    "open": "09:00",
+    "close": "15:00"
+  }
+}
