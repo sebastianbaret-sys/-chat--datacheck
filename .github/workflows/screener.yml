@@ -47,3 +47,29 @@ jobs:
             git commit -m "Update automated stock screening reports"
             git push
           fi
+
+  publish-dashboard:
+    needs: screen
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Assemble dashboard site
+        run: |
+          mkdir -p site/reports
+          cp docs/index.html site/index.html
+          if [ -d reports ]; then cp -R reports/. site/reports/; fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
