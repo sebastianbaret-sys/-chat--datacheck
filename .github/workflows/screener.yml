@@ -29,6 +29,8 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
+      - name: Validate Python syntax
+        run: python -m compileall -q src
       - name: Run regional screens
         env:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
