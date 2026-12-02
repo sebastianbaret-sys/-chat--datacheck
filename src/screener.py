@@ -163,7 +163,7 @@ def run(region,mode):
         new={x["id"]:x for x in eligible}
         changes={"entered":[new[k] for k in new.keys()-old.keys()],"left":[old[k] for k in old.keys()-new.keys()],"updated_at":now.isoformat()}
         state_path.parent.mkdir(parents=True,exist_ok=True)
-        with state_path.open("a") as f:f.write(json.dumps(changes,ensure_ascii=False)+"\n")
+        with changes_path.open("a") as f:f.write(json.dumps(changes,ensure_ascii=False)+"\n")
         safe_write(state_path.with_suffix(".json"),{"companies":eligible,"last_changes":changes})
     else:
         eligible=json.loads(universe_path.read_text()).get("companies",[]) if universe_path.exists() else []
@@ -178,6 +178,7 @@ def run(region,mode):
         if pct is not None and pct>=5:report["gainers"].append(item)
         elif pct is not None and pct<=-5:report["losers"].append(item)
         else:item["ticker"]=item["ticker"]+"*";report["neutral"].append(item)
+        report["list1"].append(item)
     report["gainers"].sort(key=lambda x:x["pct"],reverse=True)
     report["losers"].sort(key=lambda x:x["pct"])
     report["limitations"].extend(LIMITS)
