@@ -44,16 +44,19 @@ def date_val(v):
     except Exception:return None
 
 def candidates(region, spec):
+    # FMP's paid screener is optional. A maintained seed universe allows a no-key run.
     found={}
-    for country in spec["countries"]:
-        # FMP company-screener is paginated/limited by provider; report source coverage.
-        rows=fmp("company-screener",{"marketCapMoreThan":2000000000,"country":country,"limit":1000,"isEtf":"false","isFund":"false"})
-        if isinstance(rows,list):
-            for x in rows:
-                sym=x.get("symbol"); name=x.get("companyName") or x.get("name")
-                if sym and name: found[(x.get("cik") or x.get("companyName") or sym).lower()]=(x|{"symbol":sym,"companyName":name,"country":country})
-        time.sleep(.08)
-    return list(found.values())
+    if FMP:
+        for country in spec["countries"]:
+            rows=fmp("company-screener",{"marketCapMoreThan":2000000000,"country":country,"limit":1000,"isEtf":"false","isFund":"false"})
+            if isinstance(rows,list):
+                for x in rows:
+                    sym=x.get("symbol"); name=x.get("companyName") or x.get("name")
+                    if sym and name: found[(x.get("cik") or x.get("companyName") or sym).lower()]=(x|{"symbol":sym,"companyName":name,"country":country})
+            time.sleep(.08)
+    if found:return list(found.values())
+    seed=json.loads((ROOT/"config/free_universe.json").read_text()).get(region,[])
+    return [{"symbol":x[0],"companyName":x[1],"country":x[2],"exchange":x[3]} for x in seed]
 
 def latest_quarter(symbol):
     inc=fmp("income-statement",{"symbol":symbol,"period":"quarter","limit":8})
@@ -84,7 +87,51 @@ def earnings_data(symbol, quarter_date):
             if actual is not None and consensus is not None:return {"actual":actual,"consensus":consensus,"announcement_date":str(d)}
     return None
 
+def yahoo_fundamental_screen(region):
+    """Free-data fallback using Yahoo Finance; coverage and analyst estimates vary."""
+    try: import yfinance as yf
+    except ImportError:
+        LIMITS.append("Free fallback unavailable: install yfinance (requirements.txt)."); return [],0
+    passed=[]; excluded=0
+    for co in candidates(region,CFG[region]):
+        symbol=co["symbol"]
+        try:
+            t=yf.Ticker(symbol); info=t.get_info()
+            cap=as_float(info.get("marketCap"))
+            stmt=t.quarterly_income_stmt
+            revrow=next((r for r in stmt.index if str(r).lower() in ("total revenue","operating revenue")),None)
+            revs=[] if revrow is None else [as_float(v) for v in stmt.loc[revrow].tolist()]
+            dates=list(stmt.columns)
+            q=None
+            if revrow is not None:
+                for i in range(min(len(revs),len(dates))):
+                    curdate=date_val(dates[i]); cur=revs[i]
+                    if cur is None or curdate is None:continue
+                    prior=next((revs[j] for j,d in enumerate(dates) if j!=i and date_val(d) and abs((date_val(d)-curdate).days-365)<=25 and revs[j] is not None),None)
+                    if prior and prior>0:
+                        q={"date":str(curdate),"revenue":cur,"revenue_yoy_pct":(cur/prior-1)*100};break
+            earnings=t.get_earnings_dates(limit=8)
+            e=None
+            if earnings is not None and len(earnings):
+                for _,row in earnings.iterrows():
+                    actual=as_float(row.get("Reported EPS")); estimate=as_float(row.get("EPS Estimate"))
+                    if actual is not None and estimate is not None and actual>estimate:
+                        stamp=row.name
+                        e={"actual":actual,"consensus":estimate,"announcement_date":str(stamp.date() if hasattr(stamp,"date") else stamp)[:10]};break
+            if cap is None or cap<2e9 or not q or q["revenue_yoy_pct"]<10 or not e:
+                excluded+=1;continue
+            beat=(e["actual"]-e["consensus"])/abs(e["consensus"])*100 if e["consensus"] else None
+            if beat is None:excluded+=1;continue
+            passed.append({"id":symbol.lower(),"ticker":symbol,"name":co.get("companyName") or info.get("shortName"),"exchange":co.get("exchange") or info.get("exchange"),"country":co.get("country"),"market_cap_usd":cap,"quarter_date":q["date"],"quarter_revenue":q["revenue"],"revenue_yoy_pct":q["revenue_yoy_pct"],"actual_eps":e["actual"],"consensus_eps":e["consensus"],"eps_beat_pct":beat,"earnings_date":e["announcement_date"],"source":"Yahoo Finance (unofficial free data)"})
+        except Exception as err:
+            LIMITS.append(f"Yahoo data unavailable for {symbol}: {type(err).__name__}; skipped.")
+        time.sleep(.35)
+    return passed,excluded
+
 def fundamental_screen(region,spec):
+    if not FMP:
+        LIMITS.append("Using Yahoo Finance free fallback and curated seed tickers; global coverage and EPS estimates are not guaranteed.")
+        return yahoo_fundamental_screen(region)
     eligible=[]; excluded=0
     for co in candidates(region,spec):
         symbol=co["symbol"]
@@ -121,6 +168,29 @@ def after_hours(symbol, region, spec, day):
     stamp,ah=max(bars,key=lambda x:x[0])
     pct=(ah/close-1)*100 if close else None
     return {"close":close,"ah":ah,"pct":pct,"observed_at":stamp.isoformat(),"status":"Observed extended-hours minute aggregate"}
+
+def yahoo_after_hours(symbol,spec,day):
+    """Free Yahoo chart fallback; extended-hours bars are best-effort, not guaranteed."""
+    try:
+        import yfinance as yf
+        hist=yf.Ticker(symbol).history(period="2d",interval="1m",prepost=True,auto_adjust=False)
+        if hist is None or hist.empty:return {"close":None,"ah":None,"pct":None,"observed_at":None,"status":"Yahoo returned no intraday bars"}
+        tz=ZoneInfo(spec["timezone"]); frame=hist.copy()
+        idx=frame.index
+        if getattr(idx,"tz",None) is None: frame.index=idx.tz_localize("UTC")
+        else: frame.index=idx.tz_convert("UTC")
+        frame=frame[frame.index.tz_convert(tz).date==dt.date.fromisoformat(day)]
+        if frame.empty:return {"close":None,"ah":None,"pct":None,"observed_at":None,"status":"No Yahoo bars for local market date"}
+        local=frame.index.tz_convert(tz); close_time=dt.time.fromisoformat(spec["close"])
+        regular=frame[local.time<=close_time]
+        extended=frame[local.time>close_time]
+        if regular.empty or extended.empty:return {"close":None,"ah":None,"pct":None,"observed_at":None,"status":"Yahoo extended-hours bars unavailable"}
+        close=as_float(regular.iloc[-1]["Close"]); ah=as_float(extended.iloc[-1]["Close"])
+        pct=(ah/close-1)*100 if close else None
+        return {"close":close,"ah":ah,"pct":pct,"observed_at":str(extended.index[-1].tz_convert(tz)),"status":"Yahoo extended-hours estimate (unofficial)"}
+    except Exception as err:
+        LIMITS.append(f"Yahoo intraday unavailable for {symbol}: {type(err).__name__}; skipped.")
+        return {"close":None,"ah":None,"pct":None,"observed_at":None,"status":"Yahoo intraday data unavailable"}
 
 def safe_write(path,obj):
     path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(obj,indent=2,ensure_ascii=False,default=str))
@@ -164,11 +234,11 @@ def dashboard():
 def run(region,mode):
     spec=CFG[region];tz=ZoneInfo(spec["timezone"]);now=dt.datetime.now(tz);day=now.date().isoformat()
     report={"region":region,"region_label":spec["label"],"updated_at":now.isoformat(),"market_date":day,"mode":mode,"sources":["Financial Modeling Prep","Polygon/Massive"],"limitations":[],"qualified_count":0,"list1":[],"gainers":[],"losers":[],"neutral":[]}
-    if not FMP:report["limitations"].append("FMP_API_KEY missing; fundamentals not screened.")
+    if not FMP:report["limitations"].append("FMP_API_KEY missing; using Yahoo Finance free fallback where data is available.")
     if not POLY_KEY:report["limitations"].append("POLYGON_API_KEY missing; after-hours observations unavailable.")
     # Fundamental refresh is performed on premarket/all; after-hours mode reuses last verified universe.
     universe_path=ROOT/"data/universe"/(region+".json")
-    if mode in ("all","premarket") and FMP:
+    if mode in ("all","premarket"):
         eligible,excluded=fundamental_screen(region,spec)
         safe_write(universe_path,{"updated_at":now.isoformat(),"companies":eligible,"excluded_unverified_or_failed":excluded})
         state_path=ROOT/"data/state"/(region+".json");changes_path=ROOT/"data/state"/(region+"-changes.jsonl");old={}
@@ -188,6 +258,8 @@ def run(region,mode):
         item=co.copy();item.update({"check_date":day,"marked_neutral":True})
         if mode in ("all","afterhours") and POLY_KEY:
             ah=after_hours(co["ticker"],region,spec,day);item.update(ah)
+        elif mode in ("all","afterhours"):
+            item.update(yahoo_after_hours(co["ticker"],spec,day))
         else:item.update({"close":None,"ah":None,"pct":None,"observed_at":None,"status":"After-hours not checked in this run"})
         pct=item.get("pct")
         if pct is not None and pct>=5:report["gainers"].append(item)
