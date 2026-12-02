@@ -1,7 +1,7 @@
 name: Global Stock Screener
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "30 11,12 * * 1-5" # US premarket: 07:30 ET across DST\n    - cron: "0 0,1 * * 2-6" # US after-hours close: 20:00 ET across DST\n    - cron: "0 5,6 * * 1-5" # Europe premarket: 07:00 Brussels\n    - cron: "30 16,17 * * 1-5" # Europe after-hours: 18:30 Brussels\n    - cron: "0 22 * * 0-4" # Asia premarket: 07:00 Tokyo; Sunday UTC covers Monday local\n    - cron: "0 7 * * 1-5" # Asia after-hours: 16:00 Tokyo
   workflow_dispatch:
     inputs:
       mode:
