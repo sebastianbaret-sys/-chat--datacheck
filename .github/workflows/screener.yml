@@ -1,7 +1,7 @@
 name: Global Stock Screener
 on:
   schedule:
-    - cron: "*/30 5-23 * * 1-5"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -33,7 +33,7 @@ jobs:
         env:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
           POLYGON_API_KEY: ${{ secrets.POLYGON_API_KEY }}
-          INPUT_MODE: ${{ inputs.mode || 'all' }}
+          INPUT_MODE: ${{ inputs.mode || 'auto' }}
           INPUT_REGION: ${{ inputs.region || 'all' }}
         run: python src/screener.py --mode "$INPUT_MODE" --region "$INPUT_REGION"
       - name: Commit reports and dashboard
