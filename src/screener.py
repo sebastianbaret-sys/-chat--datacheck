@@ -14,13 +14,16 @@ FMP=os.getenv("FMP_API_KEY","").strip()
 POLY_KEY=os.getenv("POLYGON_API_KEY","").strip()
 S=requests.Session(); S.headers.update({"User-Agent":"GlobalStockScreener/1.0"})
 LIMITS=[]
+FMP_BLOCKED=False
 
 def get_json(url, params=None, timeout=25):
     try:
         r=S.get(url,params=params,timeout=timeout); r.raise_for_status()
         return r.json()
     except Exception as e:
+        global FMP_BLOCKED
         status=getattr(getattr(e,"response",None),"status_code",None)
+        if status in (402,403): FMP_BLOCKED=True
         LIMITS.append(f"API request failed ({url.split('?')[0]}): {type(e).__name__}"+(f" HTTP {status}" if status else "")+"; details redacted to protect API keys.")
         return None
 
@@ -49,6 +52,7 @@ def candidates(region, spec):
     found={}
     if FMP:
         for country in spec["countries"]:
+            if FMP_BLOCKED: break
             rows=fmp("company-screener",{"marketCapMoreThan":2000000000,"country":country,"limit":1000,"isEtf":"false","isFund":"false"})
             if isinstance(rows,list):
                 for x in rows:
@@ -130,11 +134,12 @@ def yahoo_fundamental_screen(region):
     return passed,excluded
 
 def fundamental_screen(region,spec):
-    if not FMP:
+    if not FMP or FMP_BLOCKED:
         LIMITS.append("Using Yahoo Finance free fallback and curated seed tickers; global coverage and EPS estimates are not guaranteed.")
         return yahoo_fundamental_screen(region)
     eligible=[]; excluded=0
     for co in candidates(region,spec):
+        if FMP_BLOCKED: break
         symbol=co["symbol"]
         cap=as_float(co.get("marketCap"))
         q=latest_quarter(symbol)
