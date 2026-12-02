@@ -11,7 +11,8 @@
       "NYSE American"
     ],
     "open": "09:30",
-    "close": "16:00"
+    "close": "16:00",
+    "afterhours_check": "20:00"
   },
   "europe": {
     "label": "Europe",
@@ -35,7 +36,8 @@
     ],
     "exchanges": [],
     "open": "09:00",
-    "close": "17:30"
+    "close": "17:30",
+    "afterhours_check": "18:30"
   },
   "asia": {
     "label": "Asia",
@@ -57,6 +59,7 @@
     ],
     "exchanges": [],
     "open": "09:00",
-    "close": "15:00"
+    "close": "15:00",
+    "afterhours_check": "16:00"
   }
 }
