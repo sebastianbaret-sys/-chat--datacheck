@@ -191,12 +191,23 @@ def run(region,mode):
     safe_write(ROOT/"data/universe"/(region+".json"),{"updated_at":now.isoformat(),"companies":eligible})
     return report
 
+def auto_mode(region):
+    spec=CFG[region];tz=ZoneInfo(spec["timezone"]);now=dt.datetime.now(tz)
+    opening=dt.datetime.combine(now.date(),dt.time.fromisoformat(spec["open"]),tz)
+    closing=dt.datetime.combine(now.date(),dt.time.fromisoformat(spec["close"]),tz)
+    if abs((now-(opening-dt.timedelta(hours=2))).total_seconds())<=16*60:return "premarket"
+    if abs((now-(closing+dt.timedelta(hours=1))).total_seconds())<=16*60:return "afterhours"
+    return None
+
 def main():
-    p=argparse.ArgumentParser();p.add_argument("--mode",choices=["all","premarket","afterhours"],default="all");p.add_argument("--region",choices=["all","us","europe","asia"],default="all");a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument("--mode",choices=["auto","all","premarket","afterhours"],default="auto");p.add_argument("--region",choices=["all","us","europe","asia"],default="all");a=p.parse_args()
     regions=list(CFG) if a.region=="all" else [a.region]
     results=[]
     for r in regions:
-        try:results.append(run(r,a.mode))
+        mode=auto_mode(r) if a.mode=="auto" else a.mode
+        if mode is None:continue
+        if mode=="auto":continue
+        try:results.append(run(r,mode))
         except Exception as e:
             LIMITS.append(f"{r}: {type(e).__name__}: {e}")
             print(f"ERROR {r}: {e}",file=sys.stderr)
