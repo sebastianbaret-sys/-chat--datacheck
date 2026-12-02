@@ -156,7 +156,7 @@ def dashboard():
         else:sections.append(f'<section><h2>{label}</h2><p>No report has been generated yet. Configure provider API keys and wait for the next local market window.</p></section>')
     links=[]
     for p,r in history[:180]:
-        rel=p.relative_to(ROOT).as_posix();label=f'{r.get("updated_at","")} — {r.get("region_label",r.get("region",""))} / {r.get("mode","")}'
+        rel=p.with_suffix(".html").relative_to(ROOT).as_posix();label=f'{r.get("updated_at","")} — {r.get("region_label",r.get("region",""))} / {r.get("mode","")}'
         links.append(f'<li><a href="{html.escape(rel)}">{html.escape(label)}</a></li>')
     out=f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Global Stock Screener</title><style>body{{font:16px system-ui;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#182230}}section{{padding:1rem;border:1px solid #ddd;border-radius:12px;margin:1rem 0}}a{{color:#2457a7}}small{{color:#667}}</style><h1>Automated Global Stock Screener</h1><p>Regional research dashboard. Latest snapshots and historical reports are preserved in this repository. Timestamps are local to the market region.</p>{''.join(sections)}<h2>Historical reports</h2><ul>{''.join(links) or '<li>No reports generated yet.</li>'}</ul><p><small>Sources: Financial Modeling Prep and Polygon/Massive. Market data availability and limitations are recorded in each report. Research only; no trading recommendations.</small></p></html>"""
     p=ROOT/"docs/index.html";p.parent.mkdir(parents=True,exist_ok=True);p.write_text(out,encoding="utf-8")
