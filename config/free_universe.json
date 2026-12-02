@@ -1,0 +1,428 @@
+{
+  "us": [
+    [
+      "AAPL",
+      "Apple Inc",
+      "US",
+      "NASDAQ"
+    ],
+    [
+      "MSFT",
+      "Microsoft Corp",
+      "US",
+      "NASDAQ"
+    ],
+    [
+      "NVDA",
+      "NVIDIA Corp",
+      "US",
+      "NASDAQ"
+    ],
+    [
+      "AMZN",
+      "Amazon.com Inc",
+      "US",
+      "NASDAQ"
+    ],
+    [
+      "GOOGL",
+      "Alphabet Inc",
+      "US",
+      "NASDAQ"
+    ],
+    [
+      "META",
+      "Meta Platforms",
+      "US",
+      "NASDAQ"
+    ],
+    [
+      "AVGO",
+      "Broadcom Inc",
+      "US",
+      "NASDAQ"
+    ],
+    [
+      "TSLA",
+      "Tesla Inc",
+      "US",
+      "NASDAQ"
+    ],
+    [
+      "BRK-B",
+      "Berkshire Hathaway",
+      "US",
+      "NYSE"
+    ],
+    [
+      "LLY",
+      "Eli Lilly",
+      "US",
+      "NYSE"
+    ],
+    [
+      "JPM",
+      "JPMorgan Chase",
+      "US",
+      "NYSE"
+    ],
+    [
+      "V",
+      "Visa Inc",
+      "US",
+      "NYSE"
+    ],
+    [
+      "XOM",
+      "Exxon Mobil",
+      "US",
+      "NYSE"
+    ],
+    [
+      "MA",
+      "Mastercard",
+      "US",
+      "NYSE"
+    ],
+    [
+      "WMT",
+      "Walmart",
+      "US",
+      "NYSE"
+    ],
+    [
+      "ORCL",
+      "Oracle",
+      "US",
+      "NYSE"
+    ],
+    [
+      "COST",
+      "Costco",
+      "US",
+      "NASDAQ"
+    ],
+    [
+      "NFLX",
+      "Netflix",
+      "US",
+      "NASDAQ"
+    ],
+    [
+      "AMD",
+      "Advanced Micro Devices",
+      "US",
+      "NASDAQ"
+    ],
+    [
+      "CRM",
+      "Salesforce",
+      "US",
+      "NYSE"
+    ],
+    [
+      "BAC",
+      "Bank of America",
+      "US",
+      "NYSE"
+    ],
+    [
+      "KO",
+      "Coca-Cola",
+      "US",
+      "NYSE"
+    ],
+    [
+      "UNH",
+      "UnitedHealth",
+      "US",
+      "NYSE"
+    ],
+    [
+      "ADBE",
+      "Adobe",
+      "US",
+      "NASDAQ"
+    ],
+    [
+      "CSCO",
+      "Cisco",
+      "US",
+      "NASDAQ"
+    ],
+    [
+      "PEP",
+      "PepsiCo",
+      "US",
+      "NASDAQ"
+    ],
+    [
+      "LIN",
+      "Linde",
+      "US",
+      "NYSE"
+    ],
+    [
+      "MCD",
+      "McDonald's",
+      "US",
+      "NYSE"
+    ],
+    [
+      "CAT",
+      "Caterpillar",
+      "US",
+      "NYSE"
+    ],
+    [
+      "INTU",
+      "Intuit",
+      "US",
+      "NASDAQ"
+    ]
+  ],
+  "europe": [
+    [
+      "ASML.AS",
+      "ASML",
+      "NL",
+      "Euronext Amsterdam"
+    ],
+    [
+      "SAP.DE",
+      "SAP",
+      "DE",
+      "XETRA"
+    ],
+    [
+      "SIE.DE",
+      "Siemens",
+      "DE",
+      "XETRA"
+    ],
+    [
+      "MC.PA",
+      "LVMH",
+      "FR",
+      "Euronext Paris"
+    ],
+    [
+      "OR.PA",
+      "L'Oreal",
+      "FR",
+      "Euronext Paris"
+    ],
+    [
+      "RMS.PA",
+      "Hermes",
+      "FR",
+      "Euronext Paris"
+    ],
+    [
+      "TTE.PA",
+      "TotalEnergies",
+      "FR",
+      "Euronext Paris"
+    ],
+    [
+      "NOVO-B.CO",
+      "Novo Nordisk",
+      "DK",
+      "Copenhagen"
+    ],
+    [
+      "AZN.L",
+      "AstraZeneca",
+      "GB",
+      "London"
+    ],
+    [
+      "SHEL.L",
+      "Shell",
+      "GB",
+      "London"
+    ],
+    [
+      "HSBA.L",
+      "HSBC",
+      "GB",
+      "London"
+    ],
+    [
+      "ULVR.L",
+      "Unilever",
+      "GB",
+      "London"
+    ],
+    [
+      "NESN.SW",
+      "Nestle",
+      "CH",
+      "SIX Swiss"
+    ],
+    [
+      "ROG.SW",
+      "Roche",
+      "CH",
+      "SIX Swiss"
+    ],
+    [
+      "NOVN.SW",
+      "Novartis",
+      "CH",
+      "SIX Swiss"
+    ],
+    [
+      "RACE.MI",
+      "Ferrari",
+      "IT",
+      "Milan"
+    ],
+    [
+      "IBE.MC",
+      "Iberdrola",
+      "ES",
+      "Madrid"
+    ],
+    [
+      "DTE.DE",
+      "Deutsche Telekom",
+      "DE",
+      "XETRA"
+    ],
+    [
+      "SAN.PA",
+      "Sanofi",
+      "FR",
+      "Euronext Paris"
+    ],
+    [
+      "INGA.AS",
+      "ING",
+      "NL",
+      "Euronext Amsterdam"
+    ]
+  ],
+  "asia": [
+    [
+      "7203.T",
+      "Toyota",
+      "JP",
+      "Tokyo"
+    ],
+    [
+      "6758.T",
+      "Sony",
+      "JP",
+      "Tokyo"
+    ],
+    [
+      "9984.T",
+      "SoftBank Group",
+      "JP",
+      "Tokyo"
+    ],
+    [
+      "8306.T",
+      "Mitsubishi UFJ",
+      "JP",
+      "Tokyo"
+    ],
+    [
+      "8035.T",
+      "Tokyo Electron",
+      "JP",
+      "Tokyo"
+    ],
+    [
+      "005930.KS",
+      "Samsung Electronics",
+      "KR",
+      "Korea"
+    ],
+    [
+      "000660.KS",
+      "SK Hynix",
+      "KR",
+      "Korea"
+    ],
+    [
+      "0700.HK",
+      "Tencent",
+      "HK",
+      "Hong Kong"
+    ],
+    [
+      "9988.HK",
+      "Alibaba",
+      "HK",
+      "Hong Kong"
+    ],
+    [
+      "1299.HK",
+      "AIA Group",
+      "HK",
+      "Hong Kong"
+    ],
+    [
+      "0005.HK",
+      "HSBC Holdings",
+      "HK",
+      "Hong Kong"
+    ],
+    [
+      "RELIANCE.NS",
+      "Reliance Industries",
+      "IN",
+      "NSE"
+    ],
+    [
+      "TCS.NS",
+      "Tata Consultancy Services",
+      "IN",
+      "NSE"
+    ],
+    [
+      "HDFCBANK.NS",
+      "HDFC Bank",
+      "IN",
+      "NSE"
+    ],
+    [
+      "^AXJO",
+      "ASX 200",
+      "AU",
+      "ASX"
+    ],
+    [
+      "CBA.AX",
+      "Commonwealth Bank",
+      "AU",
+      "ASX"
+    ],
+    [
+      "BHP.AX",
+      "BHP Group",
+      "AU",
+      "ASX"
+    ],
+    [
+      "D05.SI",
+      "DBS Group",
+      "SG",
+      "Singapore"
+    ],
+    [
+      "2330.TW",
+      "TSMC",
+      "TW",
+      "Taiwan"
+    ],
+    [
+      "3690.HK",
+      "Meituan",
+      "HK",
+      "Hong Kong"
+    ]
+  ]
+}
