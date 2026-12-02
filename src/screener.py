@@ -20,7 +20,7 @@ def get_json(url, params=None, timeout=25):
         r=S.get(url,params=params,timeout=timeout); r.raise_for_status()
         return r.json()
     except Exception as e:
-        LIMITS.append(f"API request failed ({url.split('?')[0]}): {type(e).__name__}: {e}")
+        LIMITS.append(f"API request failed ({url.split('?')[0]}): {type(e).__name__}; provider returned an HTTP/network error (details redacted to protect API keys).")
         return None
 
 def fmp(path, params):
