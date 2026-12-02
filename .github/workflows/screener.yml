@@ -1,0 +1,47 @@
+name: Global Stock Screener
+on:
+  schedule:
+    - cron: "*/30 5-23 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Run mode
+        type: choice
+        options: [all, premarket, afterhours]
+        default: all
+      region:
+        description: Region
+        type: choice
+        options: [all, us, europe, asia]
+        default: all
+permissions:
+  contents: write
+concurrency:
+  group: global-stock-screener
+  cancel-in-progress: false
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Run regional screens
+        env:
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+          POLYGON_API_KEY: ${{ secrets.POLYGON_API_KEY }}
+          INPUT_MODE: ${{ inputs.mode || 'all' }}
+          INPUT_REGION: ${{ inputs.region || 'all' }}
+        run: python src/screener.py --mode "$INPUT_MODE" --region "$INPUT_REGION"
+      - name: Commit reports and dashboard
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data reports docs/index.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Update automated stock screening reports"
+            git push
+          fi
