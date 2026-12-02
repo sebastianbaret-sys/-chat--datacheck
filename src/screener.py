@@ -20,7 +20,8 @@ def get_json(url, params=None, timeout=25):
         r=S.get(url,params=params,timeout=timeout); r.raise_for_status()
         return r.json()
     except Exception as e:
-        LIMITS.append(f"API request failed ({url.split('?')[0]}): {type(e).__name__}; provider returned an HTTP/network error (details redacted to protect API keys).")
+        status=getattr(getattr(e,"response",None),"status_code",None)
+        LIMITS.append(f"API request failed ({url.split('?')[0]}): {type(e).__name__}"+(f" HTTP {status}" if status else "")+"; details redacted to protect API keys.")
         return None
 
 def fmp(path, params):
@@ -147,6 +148,9 @@ def fundamental_screen(region,spec):
         if beat is None:excluded+=1;continue
         eligible.append({"id":str(co.get("cik") or co.get("companyName") or symbol).lower(),"ticker":symbol,"name":co.get("companyName"),"exchange":co.get("exchangeShortName") or co.get("exchange"),"country":co.get("country"),"market_cap_usd":cap,"quarter_date":q["date"],"quarter_revenue":q["revenue"],"revenue_yoy_pct":q["revenue_yoy_pct"],"actual_eps":e["actual"],"consensus_eps":consensus,"eps_beat_pct":beat,"earnings_date":e["announcement_date"],"source":"FMP"})
         time.sleep(.05)
+    if not eligible:
+        LIMITS.append("FMP returned no verified qualifying rows; retrying with the free Yahoo Finance fallback.")
+        return yahoo_fundamental_screen(region)
     return eligible,excluded
 
 def after_hours(symbol, region, spec, day):
