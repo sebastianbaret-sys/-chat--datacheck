@@ -1,0 +1,35 @@
+{
+  "region": "europe",
+  "region_label": "Europe",
+  "updated_at": "2026-12-02T16:33:54.413839+01:00",
+  "market_date": "2026-12-02",
+  "mode": "all",
+  "sources": [
+    "Financial Modeling Prep",
+    "Polygon/Massive"
+  ],
+  "limitations": [
+    "API request failed (https://financialmodelingprep.com/stable/company-screener): HTTPError: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/stable/company-screener?marketCapMoreThan=2000000000&country=US&limit=1000&isEtf=false&isFund=false&apikey=il5o6jp8zwTzqaJRGmNmtGmHIIwD5PmS",
+    "API request failed (https://financialmodelingprep.com/stable/company-screener): HTTPError: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/stable/company-screener?marketCapMoreThan=2000000000&country=GB&limit=1000&isEtf=false&isFund=false&apikey=il5o6jp8zwTzqaJRGmNmtGmHIIwD5PmS",
+    "API request failed (https://financialmodelingprep.com/stable/company-screener): HTTPError: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/stable/company-screener?marketCapMoreThan=2000000000&country=DE&limit=1000&isEtf=false&isFund=false&apikey=il5o6jp8zwTzqaJRGmNmtGmHIIwD5PmS",
+    "API request failed (https://financialmodelingprep.com/stable/company-screener): HTTPError: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/stable/company-screener?marketCapMoreThan=2000000000&country=FR&limit=1000&isEtf=false&isFund=false&apikey=il5o6jp8zwTzqaJRGmNmtGmHIIwD5PmS",
+    "API request failed (https://financialmodelingprep.com/stable/company-screener): HTTPError: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/stable/company-screener?marketCapMoreThan=2000000000&country=NL&limit=1000&isEtf=false&isFund=false&apikey=il5o6jp8zwTzqaJRGmNmtGmHIIwD5PmS",
+    "API request failed (https://financialmodelingprep.com/stable/company-screener): HTTPError: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/stable/company-screener?marketCapMoreThan=2000000000&country=BE&limit=1000&isEtf=false&isFund=false&apikey=il5o6jp8zwTzqaJRGmNmtGmHIIwD5PmS",
+    "API request failed (https://financialmodelingprep.com/stable/company-screener): HTTPError: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/stable/company-screener?marketCapMoreThan=2000000000&country=CH&limit=1000&isEtf=false&isFund=false&apikey=il5o6jp8zwTzqaJRGmNmtGmHIIwD5PmS",
+    "API request failed (https://financialmodelingprep.com/stable/company-screener): HTTPError: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/stable/company-screener?marketCapMoreThan=2000000000&country=SE&limit=1000&isEtf=false&isFund=false&apikey=il5o6jp8zwTzqaJRGmNmtGmHIIwD5PmS",
+    "API request failed (https://financialmodelingprep.com/stable/company-screener): HTTPError: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/stable/company-screener?marketCapMoreThan=2000000000&country=DK&limit=1000&isEtf=false&isFund=false&apikey=il5o6jp8zwTzqaJRGmNmtGmHIIwD5PmS",
+    "API request failed (https://financialmodelingprep.com/stable/company-screener): HTTPError: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/stable/company-screener?marketCapMoreThan=2000000000&country=NO&limit=1000&isEtf=false&isFund=false&apikey=il5o6jp8zwTzqaJRGmNmtGmHIIwD5PmS",
+    "API request failed (https://financialmodelingprep.com/stable/company-screener): HTTPError: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/stable/company-screener?marketCapMoreThan=2000000000&country=FI&limit=1000&isEtf=false&isFund=false&apikey=il5o6jp8zwTzqaJRGmNmtGmHIIwD5PmS",
+    "API request failed (https://financialmodelingprep.com/stable/company-screener): HTTPError: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/stable/company-screener?marketCapMoreThan=2000000000&country=IT&limit=1000&isEtf=false&isFund=false&apikey=il5o6jp8zwTzqaJRGmNmtGmHIIwD5PmS",
+    "API request failed (https://financialmodelingprep.com/stable/company-screener): HTTPError: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/stable/company-screener?marketCapMoreThan=2000000000&country=ES&limit=1000&isEtf=false&isFund=false&apikey=il5o6jp8zwTzqaJRGmNmtGmHIIwD5PmS",
+    "API request failed (https://financialmodelingprep.com/stable/company-screener): HTTPError: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/stable/company-screener?marketCapMoreThan=2000000000&country=PT&limit=1000&isEtf=false&isFund=false&apikey=il5o6jp8zwTzqaJRGmNmtGmHIIwD5PmS",
+    "API request failed (https://financialmodelingprep.com/stable/company-screener): HTTPError: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/stable/company-screener?marketCapMoreThan=2000000000&country=IE&limit=1000&isEtf=false&isFund=false&apikey=il5o6jp8zwTzqaJRGmNmtGmHIIwD5PmS",
+    "API request failed (https://financialmodelingprep.com/stable/company-screener): HTTPError: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/stable/company-screener?marketCapMoreThan=2000000000&country=AT&limit=1000&isEtf=false&isFund=false&apikey=il5o6jp8zwTzqaJRGmNmtGmHIIwD5PmS",
+    "No verified ±5% extended-hours moves available."
+  ],
+  "qualified_count": 0,
+  "list1": [],
+  "gainers": [],
+  "losers": [],
+  "neutral": []
+}

@@ -1,0 +1,20 @@
+{
+  "region": "us",
+  "region_label": "United States",
+  "updated_at": "2026-12-02T10:33:53.997582-05:00",
+  "market_date": "2026-12-02",
+  "mode": "all",
+  "sources": [
+    "Financial Modeling Prep",
+    "Polygon/Massive"
+  ],
+  "limitations": [
+    "API request failed (https://financialmodelingprep.com/stable/company-screener): HTTPError: 402 Client Error: Payment Required for url: https://financialmodelingprep.com/stable/company-screener?marketCapMoreThan=2000000000&country=US&limit=1000&isEtf=false&isFund=false&apikey=il5o6jp8zwTzqaJRGmNmtGmHIIwD5PmS",
+    "No verified ±5% extended-hours moves available."
+  ],
+  "qualified_count": 0,
+  "list1": [],
+  "gainers": [],
+  "losers": [],
+  "neutral": []
+}
